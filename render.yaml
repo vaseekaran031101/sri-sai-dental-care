@@ -1,0 +1,20 @@
+# Render static site (free plan, no domain).
+# Connect this repo on Render → New → Static Site, or use this file as
+# a Blueprint: New → Blueprint → pick the repo. Render builds the Vite
+# app and serves dist/. Optional Supabase keys are set as environment
+# variables in the Render dashboard — without them the site runs in
+# demo mode (bookings stay in one browser).
+
+services:
+  - type: web
+    name: sri-sai-dental-care
+    env: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_SUPABASE_URL
+        value: ""
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        value: ""
+        sync: false
