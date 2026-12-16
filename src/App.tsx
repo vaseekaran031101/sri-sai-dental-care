@@ -9,7 +9,7 @@ import { Icon } from '@astryxdesign/core/Icon'
 import { Link } from '@astryxdesign/core/Link'
 import { List } from '@astryxdesign/core/List'
 import { ListItem } from '@astryxdesign/core/List'
-import { Layout, LayoutContent } from '@astryxdesign/core/Layout'
+import { Layout, LayoutContent, LayoutHeader } from '@astryxdesign/core/Layout'
 import { Section } from '@astryxdesign/core/Section'
 import { Selector } from '@astryxdesign/core/Selector'
 import { Table } from '@astryxdesign/core/Table'
@@ -21,16 +21,19 @@ import { rtlStyles } from '@astryxdesign/core/utils'
 import { ArrowRightIcon } from '@heroicons/react/20/solid'
 import {
   CheckBadgeIcon,
-  CreditCardIcon,
   FaceSmileIcon,
   HeartIcon,
-  PhoneIcon,
   ShieldCheckIcon,
   SparklesIcon,
   StarIcon,
   SunIcon,
-  UserGroupIcon,
 } from '@heroicons/react/20/solid'
+import {
+  ChatBubbleOvalLeftIcon,
+  CreditCardIcon as CreditCardOutlineIcon,
+  PhoneIcon as PhoneOutlineIcon,
+  UserGroupIcon as UserGroupOutlineIcon,
+} from '@heroicons/react/24/outline'
 import { Tooth3D } from './Tooth3D.tsx'
 import type { ComponentType, SVGProps } from 'react'
 import {
@@ -350,27 +353,25 @@ function statusBadgeVariant(
 
 const TOOTH_PATH =
   'M24 10c-5.5 0-9.5 3.2-9.5 8.2 0 2.1.8 3.7 1.6 5.3.7 1.4 1.1 2.9 1.6 4.3.3 1 1.7 1.1 2.2.1.5-1.1 1-2.7 1.6-3.8.4-.8 1.6-.8 2 0 .6 1.1 1.1 2.7 1.6 3.8.5 1 1.9.9 2.2-.1.5-1.4.9-2.9 1.6-4.3.8-1.6 1.6-3.2 1.6-5.3C33.5 13.2 29.5 10 24 10Z'
-const LEAF_PATH =
-  'M31 33c3.5-1.2 6-3.8 6.5-7.5-3.5.3-6.3 2.2-7.3 5.4-.3 1 .1 2 .8 2.1Z'
-
 /**
- * Logo mark, in the light matcha palette: a deep olive disc
- * (theme accent), a white tooth, and a small soft-gold leaf (theme
- * warning). No navy, no heavy green, no red, no hotlinked image — an
- * original mark recreated from the clinic's own logo as described
- * from Google Maps.
+ * Logo mark, exactly as approved: a lighter sage-green disc, a
+ * white tooth, and a thin gold ring. No leaf, no spark, no navy,
+ * no hotlinked image — an original mark recreated from the
+ * clinic's own logo as described from Google Maps.
  */
+const LOGO_SAGE = '#6f9e7e'
+
 function LogoMark() {
   return (
     <svg
-      width="44"
-      height="44"
+      width="46"
+      height="46"
       viewBox="0 0 48 48"
       fill="none"
       aria-label="SRI SAI DENTAL CARE logo"
       role="img"
     >
-      <circle cx="24" cy="24" r="23" fill="var(--color-accent)" />
+      <circle cx="24" cy="24" r="23" fill={LOGO_SAGE} />
       <circle
         cx="24"
         cy="24"
@@ -379,8 +380,33 @@ function LogoMark() {
         stroke="var(--color-warning)"
         strokeWidth="1.6"
       />
-      <path d={TOOTH_PATH} fill="var(--color-on-accent)" />
-      <path d={LEAF_PATH} fill="var(--color-warning)" opacity="0.85" />
+      <path d={TOOTH_PATH} fill="#ffffff" />
+    </svg>
+  )
+}
+
+/**
+ * Wheelchair-accessible icon for the trust row, drawn in the same
+ * outline style as the neighbouring Heroicons (Heroicons has no
+ * wheelchair glyph). Stroke follows the current text colour.
+ */
+function WheelchairIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="13" cy="3.6" r="1.9" fill="currentColor" stroke="none" />
+      <path d="M13 6.6v5.2h5l2.2 4.7" />
+      <path d="M13 9.4h3.8" />
+      <path d="M15.4 14.6a5.6 5.6 0 1 0 3.4 7.2" />
     </svg>
   )
 }
@@ -395,10 +421,17 @@ function LogoLockup() {
       aria-label="SRI SAI DENTAL CARE — smile, it let's your teeth breathe"
       role="img"
     >
-      <circle cx="40" cy="40" r="36" fill="var(--color-accent)" />
+      <circle cx="40" cy="40" r="36" fill={LOGO_SAGE} />
+      <circle
+        cx="40"
+        cy="40"
+        r="34.8"
+        fill="none"
+        stroke="var(--color-warning)"
+        strokeWidth="2"
+      />
       <g transform="translate(4, 11) scale(1.5)">
-        <path d={TOOTH_PATH} fill="var(--color-on-accent)" />
-        <path d={LEAF_PATH} fill="var(--color-warning)" opacity="0.85" />
+        <path d={TOOTH_PATH} fill="#ffffff" />
       </g>
       <text
         x="92"
@@ -591,69 +624,83 @@ function App() {
 
   return (
     <Layout
-      content={
-        <LayoutContent role="main" padding={6}>
-          <VStack gap={10}>
-            {/* Sticky glass header — the one action is always in reach. */}
-            <HStack
-              justify="between"
-              vAlign="center"
-              gap={3}
-              wrap="wrap"
-              style={{
-                position: 'sticky',
-                top: 0,
-                zIndex: 10,
-                backdropFilter: 'blur(0.75rem)',
-                backgroundColor:
-                  'color-mix(in srgb, var(--color-background-body) 80%, transparent)',
-                paddingBlock: '0.75rem',
-              }}
-            >
-              <HStack gap={2} vAlign="center">
-                <LogoMark />
-                <VStack gap={0}>
-                  <Heading weight="bold" level={3}>{CLINIC_NAME}</Heading>
-                  <Text weight="normal" type="supporting">{CLINIC_TAMIL} · Madurai</Text>
-                </VStack>
-              </HStack>
-              <HStack gap={2} wrap="wrap" vAlign="center">
-                {view === 'site' ? (
-                  <>
-                    <Button label="Services" variant="ghost" href="#services" />
-                    <Button label="Why us" variant="ghost" href="#why" />
-                    <Button label="Visit us" variant="ghost" href="#visit" />
-                    <Button label="FAQ" variant="ghost" href="#faq" />
-                    <Button
-                      label="WhatsApp"
-                      variant="primary"
-                      href={WHATSAPP_URL}
-                      style={{
-                        backgroundColor: '#1faa55',
-                        borderColor: 'transparent',
-                        color: '#ffffff',
-                      }}
-                    />
-                    <Button
-                      label="Book Appointment"
-                      variant="primary"
-                      href="#book"
-                    />
-                    <Button
-                      label="Admin"
-                      variant="ghost"
-                      onClick={() => setView('admin')}
-                    />
-                  </>
-                ) : (
-                  <Button
-                    label="Back to site"
-                    variant="primary"
-                    onClick={() => setView('site')}
-                  />
-                )}
-              </HStack>
+      contentWidth="85.5rem"
+      header={
+        /* Distinct white header bar with a divider, exactly like the
+           approved design — sticky so the one action stays in reach. */
+        <LayoutHeader
+          hasDivider
+          padding={0}
+          style={{
+            position: 'sticky',
+            top: 0,
+            zIndex: 10,
+            backgroundColor: '#ffffff',
+          }}
+        >
+          <HStack
+            justify="between"
+            vAlign="center"
+            gap={3}
+            wrap="wrap"
+            style={{ paddingBlock: '0.85rem', paddingInline: '1.5rem' }}
+          >
+            <HStack gap={2} vAlign="center">
+              <LogoMark />
+              <VStack gap={0}>
+                <Heading weight="bold" level={3}>{CLINIC_NAME}</Heading>
+                <Text weight="normal" type="supporting">{CLINIC_TAMIL} · Madurai</Text>
+              </VStack>
             </HStack>
+            <HStack gap={2} wrap="wrap" vAlign="center">
+              {view === 'site' ? (
+                <>
+                  <Button label="Services" variant="ghost" href="#services" />
+                  <Button label="Why us" variant="ghost" href="#why" />
+                  <Button label="Visit us" variant="ghost" href="#visit" />
+                  <Button label="FAQ" variant="ghost" href="#faq" />
+                  <Button
+                    label="WhatsApp"
+                    variant="primary"
+                    href={WHATSAPP_URL}
+                    icon={
+                      <Icon
+                        icon={ChatBubbleOvalLeftIcon}
+                        size="sm"
+                        color="inherit"
+                      />
+                    }
+                    style={{
+                      backgroundColor: '#20b25c',
+                      borderColor: 'transparent',
+                      color: '#ffffff',
+                    }}
+                  />
+                  <Button
+                    label="Book Appointment"
+                    variant="primary"
+                    href="#book"
+                  />
+                  <Button
+                    label="Admin"
+                    variant="ghost"
+                    onClick={() => setView('admin')}
+                  />
+                </>
+              ) : (
+                <Button
+                  label="Back to site"
+                  variant="primary"
+                  onClick={() => setView('site')}
+                />
+              )}
+            </HStack>
+          </HStack>
+        </LayoutHeader>
+      }
+      content={
+        <LayoutContent role="main" padding={4}>
+          <VStack gap={10}>
 
             {view === 'admin' ? (
               !adminAuthed ? (
@@ -1026,10 +1073,15 @@ function App() {
                     stars row, both buttons, trust row. Right: the large
                     glossy white 3D tooth in its thin gold oval ring. */}
                 <Reveal>
-                  <HStack gap={6} wrap="wrap" vAlign="center">
+                  <HStack
+                    gap={5}
+                    wrap="wrap"
+                    vAlign="center"
+                    style={{ paddingBlockStart: '1.75rem' }}
+                  >
                     <VStack
-                      gap={4}
-                      style={{ flex: '1 1 24rem', minWidth: 0 }}
+                      gap={3}
+                      style={{ flex: '1 1 26rem', minWidth: 0 }}
                     >
                       <Text weight="normal" color="accent">
                         {CLINIC_TAMIL} · Madurai
@@ -1040,7 +1092,7 @@ function App() {
                         color="accent"
                         textWrap="balance"
                         style={{
-                          fontSize: 'clamp(2.7rem, 6vw, 4.7rem)',
+                          fontSize: 'clamp(2.55rem, 5vw, 4.15rem)',
                           lineHeight: 1.08,
                           fontWeight: 600,
                           letterSpacing: '-0.01em',
@@ -1083,6 +1135,7 @@ function App() {
                         <Button
                           label="Book an appointment"
                           variant="primary"
+                          size="lg"
                           href="#book"
                           endContent={
                             <Icon
@@ -1096,48 +1149,57 @@ function App() {
                         <Button
                           label={CLINIC_PHONE_DISPLAY}
                           variant="secondary"
+                          size="lg"
                           href={CLINIC_PHONE_TEL}
                           icon={
                             <Icon
-                              icon={PhoneIcon}
+                              icon={PhoneOutlineIcon}
                               size="sm"
                               color="inherit"
                             />
                           }
                           style={{
                             backgroundColor: '#ffffff',
-                            borderColor: 'var(--color-border)',
+                            border: '1.5px solid #8fb09a',
+                            color: '#1d4633',
                           }}
                         />
                       </HStack>
                       <HStack gap={4} wrap="wrap" vAlign="center">
-                        <HStack gap={1} vAlign="center">
-                          <Icon icon={UserGroupIcon} size="sm" color="accent" />
+                        <HStack
+                          gap={1}
+                          vAlign="center"
+                          style={{ color: 'var(--color-accent)' }}
+                        >
+                          <WheelchairIcon />
                           <Text weight="normal" type="supporting">
                             Wheelchair accessible
                           </Text>
                         </HStack>
                         <HStack gap={1} vAlign="center">
-                          <Icon icon={CreditCardIcon} size="sm" color="accent" />
+                          <Icon
+                            icon={CreditCardOutlineIcon}
+                            size="md"
+                            color="accent"
+                          />
                           <Text weight="normal" type="supporting">
                             Cards accepted
                           </Text>
                         </HStack>
                         <HStack gap={1} vAlign="center">
-                          <Icon icon={FaceSmileIcon} size="sm" color="accent" />
+                          <Icon
+                            icon={UserGroupOutlineIcon}
+                            size="md"
+                            color="accent"
+                          />
                           <Text weight="normal" type="supporting">
                             Good for kids
                           </Text>
                         </HStack>
                       </HStack>
-                      <Text weight="normal" type="supporting">
-                        WhatsApp opens a chat to the clinic phone from
-                        Google Maps — WhatsApp on that number is not
-                        confirmed yet, so please do check with the clinic.
-                      </Text>
                     </VStack>
                     <VStack
-                      gap={2}
+                      gap={1}
                       hAlign="center"
                       style={{ flex: '1 1 20rem', minWidth: 0 }}
                     >
@@ -1289,8 +1351,20 @@ function App() {
                           label="WhatsApp the clinic"
                           variant="secondary"
                           href={WHATSAPP_URL}
+                          icon={
+                            <Icon
+                              icon={ChatBubbleOvalLeftIcon}
+                              size="sm"
+                              color="inherit"
+                            />
+                          }
                         />
                       </HStack>
+                      <Text weight="normal" type="supporting">
+                        WhatsApp opens a chat to the clinic phone from
+                        Google Maps — WhatsApp on that number is not
+                        confirmed yet, so please do check with the clinic.
+                      </Text>
                       <Text weight="normal">
                         Monday to Saturday: {settings.weekdayHours} · Sunday:{' '}
                         {settings.sundayHours}
