@@ -36,6 +36,27 @@ export const saiTheme = defineTheme({
   name: 'sai-matcha',
   extends: themes.matcha,
   tokens: {
+    // Approved palette (Vasee's final design, 2026-12-16): light
+    // pale-mint ground, deep-green headline/buttons, soft gold.
+    // Plain string values apply to BOTH colour modes, so the site
+    // can never render dark even if a visitor's system is in dark
+    // mode — main.tsx also forces Theme mode="light".
+    '--color-background-body': '#eaf4ec',
+    '--color-background-muted': '#e0efe2',
+    '--color-background-surface': '#fbfdf9',
+    '--color-background-card': '#ffffff',
+    '--color-background-popover': '#ffffff',
+    '--color-background-inverted': '#2f5d46',
+    '--color-accent': '#2f5d46',
+    '--color-on-accent': '#ffffff',
+    '--color-text-primary': '#1d4633',
+    '--color-text-accent': '#2f5d46',
+    '--color-text-secondary': '#4c6156',
+    '--color-icon-accent': '#2f5d46',
+    '--color-icon-primary': '#2f5d46',
+    '--color-warning': '#c9a24b',
+    '--color-text-warning': '#97742e',
+    '--color-border': '#d7e6d8',
     '--font-family-heading':
       '"Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif',
     '--font-family-body':

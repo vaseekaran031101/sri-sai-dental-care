@@ -21,13 +21,17 @@ import { rtlStyles } from '@astryxdesign/core/utils'
 import { ArrowRightIcon } from '@heroicons/react/20/solid'
 import {
   CheckBadgeIcon,
+  CreditCardIcon,
   FaceSmileIcon,
   HeartIcon,
+  PhoneIcon,
   ShieldCheckIcon,
   SparklesIcon,
   StarIcon,
   SunIcon,
+  UserGroupIcon,
 } from '@heroicons/react/20/solid'
+import { Tooth3D } from './Tooth3D.tsx'
 import type { ComponentType, SVGProps } from 'react'
 import {
   addAppointment,
@@ -367,6 +371,14 @@ function LogoMark() {
       role="img"
     >
       <circle cx="24" cy="24" r="23" fill="var(--color-accent)" />
+      <circle
+        cx="24"
+        cy="24"
+        r="22.2"
+        fill="none"
+        stroke="var(--color-warning)"
+        strokeWidth="1.6"
+      />
       <path d={TOOTH_PATH} fill="var(--color-on-accent)" />
       <path d={LEAF_PATH} fill="var(--color-warning)" opacity="0.85" />
     </svg>
@@ -538,30 +550,6 @@ function App() {
   const reviewsCount = useCountUp(41, 0, countersStarted)
   const treatmentsCount = useCountUp(6, 0, countersStarted)
 
-  // Subtle parallax: the hero visual drifts gently as the page scrolls.
-  const heroVisualRef = useRef<HTMLElement | null>(null)
-  useEffect(() => {
-    if (prefersReducedMotion()) {
-      return
-    }
-    let raf = 0
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const el = heroVisualRef.current
-        if (el !== null) {
-          const drift = Math.min(window.scrollY * 0.004, 1.5)
-          el.style.transform = `translateY(${drift}rem)`
-        }
-      })
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-
   const saveAppointment = async (
     appt: Omit<Appointment, 'id' | 'createdAt'>,
   ): Promise<Appointment> => {
@@ -629,29 +617,27 @@ function App() {
                   <Text weight="normal" type="supporting">{CLINIC_TAMIL} · Madurai</Text>
                 </VStack>
               </HStack>
-              <HStack gap={2} wrap="wrap">
+              <HStack gap={2} wrap="wrap" vAlign="center">
                 {view === 'site' ? (
                   <>
-                    <Button label="Treatments" variant="ghost" href="#services" />
+                    <Button label="Services" variant="ghost" href="#services" />
+                    <Button label="Why us" variant="ghost" href="#why" />
                     <Button label="Visit us" variant="ghost" href="#visit" />
                     <Button label="FAQ" variant="ghost" href="#faq" />
                     <Button
-                      label="WhatsApp the clinic"
-                      variant="secondary"
+                      label="WhatsApp"
+                      variant="primary"
                       href={WHATSAPP_URL}
+                      style={{
+                        backgroundColor: '#1faa55',
+                        borderColor: 'transparent',
+                        color: '#ffffff',
+                      }}
                     />
                     <Button
-                      label="Book an appointment"
+                      label="Book Appointment"
                       variant="primary"
                       href="#book"
-                      endContent={
-                        <Icon
-                          icon={ArrowRightIcon}
-                          size="sm"
-                          color="inherit"
-                          xstyle={rtlStyles.mirror}
-                        />
-                      }
                     />
                     <Button
                       label="Admin"
@@ -1034,120 +1020,166 @@ function App() {
               )
             ) : (
               <>
-                {/* Hero — one idea, one action. Proof sits under the
-                    headline, where doubt appears first. */}
+                {/* Hero — exactly Vasee's approved final design: light
+                    pale-mint ground, two columns. Left: Tamil eyebrow,
+                    deep-green serif headline, sub, italic gold tagline,
+                    stars row, both buttons, trust row. Right: the large
+                    glossy white 3D tooth in its thin gold oval ring. */}
                 <Reveal>
-                  <VStack gap={6} hAlign="center">
-                    <VStack gap={3} hAlign="center">
-                      <Badge label="Dental Clinic · Madurai" variant="warning" />
-                      {/* No weight prop here on purpose: the hero takes
-                          its weight from the display-1 type token, 900 in
-                          the Sai theme — the heaviest heading on the page. */}
+                  <HStack gap={6} wrap="wrap" vAlign="center">
+                    <VStack
+                      gap={4}
+                      style={{ flex: '1 1 24rem', minWidth: 0 }}
+                    >
+                      <Text weight="normal" color="accent">
+                        {CLINIC_TAMIL} · Madurai
+                      </Text>
                       <Heading
                         level={1}
                         type="display-1"
-                        justify="center"
+                        color="accent"
                         textWrap="balance"
+                        style={{
+                          fontSize: 'clamp(2.7rem, 6vw, 4.7rem)',
+                          lineHeight: 1.08,
+                          fontWeight: 600,
+                          letterSpacing: '-0.01em',
+                        }}
                       >
                         Flawless smiles, crafted with care.
                       </Heading>
-                      <Text weight="normal"
-                        type="body"
-                        color="secondary"
-                        justify="center"
-                        textWrap="balance"
-                      >
-                        “{CLINIC_TAGLINE}”
-                      </Text>
-                      <Text weight="normal" justify="center">
+                      <Text weight="normal" type="large" color="secondary">
                         The finest dentistry in Madurai — precise, gentle,
                         and made around you.
                       </Text>
-                      <HStack gap={2} justify="center" vAlign="center">
-                        <Icon icon={StarIcon} size="md" color="warning" />
-                        <Text weight="normal" justify="center">
-                          Rated 4.8 · 41 Google reviews
+                      <Text
+                        weight="normal"
+                        type="large"
+                        style={{
+                          fontFamily: 'var(--font-family-heading)',
+                          fontStyle: 'italic',
+                          color: '#b08a3e',
+                          fontSize: '1.4rem',
+                        }}
+                      >
+                        {CLINIC_TAGLINE}
+                      </Text>
+                      <HStack gap={2} vAlign="center" wrap="wrap">
+                        <HStack gap={0} vAlign="center">
+                          {[0, 1, 2, 3, 4].map((star) => (
+                            <Icon
+                              key={star}
+                              icon={StarIcon}
+                              size="md"
+                              color="warning"
+                            />
+                          ))}
+                        </HStack>
+                        <Text weight="normal">
+                          <strong>4.8</strong> · 41 reviews on Google Maps
                         </Text>
                       </HStack>
+                      <HStack gap={3} wrap="wrap" vAlign="center">
+                        <Button
+                          label="Book an appointment"
+                          variant="primary"
+                          href="#book"
+                          endContent={
+                            <Icon
+                              icon={ArrowRightIcon}
+                              size="sm"
+                              color="inherit"
+                              xstyle={rtlStyles.mirror}
+                            />
+                          }
+                        />
+                        <Button
+                          label={CLINIC_PHONE_DISPLAY}
+                          variant="secondary"
+                          href={CLINIC_PHONE_TEL}
+                          icon={
+                            <Icon
+                              icon={PhoneIcon}
+                              size="sm"
+                              color="inherit"
+                            />
+                          }
+                          style={{
+                            backgroundColor: '#ffffff',
+                            borderColor: 'var(--color-border)',
+                          }}
+                        />
+                      </HStack>
+                      <HStack gap={4} wrap="wrap" vAlign="center">
+                        <HStack gap={1} vAlign="center">
+                          <Icon icon={UserGroupIcon} size="sm" color="accent" />
+                          <Text weight="normal" type="supporting">
+                            Wheelchair accessible
+                          </Text>
+                        </HStack>
+                        <HStack gap={1} vAlign="center">
+                          <Icon icon={CreditCardIcon} size="sm" color="accent" />
+                          <Text weight="normal" type="supporting">
+                            Cards accepted
+                          </Text>
+                        </HStack>
+                        <HStack gap={1} vAlign="center">
+                          <Icon icon={FaceSmileIcon} size="sm" color="accent" />
+                          <Text weight="normal" type="supporting">
+                            Good for kids
+                          </Text>
+                        </HStack>
+                      </HStack>
+                      <Text weight="normal" type="supporting">
+                        WhatsApp opens a chat to the clinic phone from
+                        Google Maps — WhatsApp on that number is not
+                        confirmed yet, so please do check with the clinic.
+                      </Text>
                     </VStack>
-                    <HStack gap={3} justify="center" wrap="wrap">
-                      <Button
-                        label="Book an appointment"
-                        variant="primary"
-                        href="#book"
-                        endContent={
-                          <Icon
-                            icon={ArrowRightIcon}
-                            size="sm"
-                            color="inherit"
-                            xstyle={rtlStyles.mirror}
-                          />
-                        }
-                      />
-                      <Button
-                        label="WhatsApp the clinic"
-                        variant="secondary"
-                        href={WHATSAPP_URL}
-                      />
-                    </HStack>
-                    <Text weight="normal" type="supporting" justify="center">
-                      WhatsApp opens a chat to the clinic phone from Google
-                      Maps — WhatsApp on that number is not confirmed yet,
-                      so please do check with the clinic.
-                    </Text>
-                  </VStack>
+                    <VStack
+                      gap={2}
+                      hAlign="center"
+                      style={{ flex: '1 1 20rem', minWidth: 0 }}
+                    >
+                      <Tooth3D />
+                      <Text weight="normal" type="supporting" justify="center">
+                        Drag the tooth to turn it
+                      </Text>
+                    </VStack>
+                  </HStack>
                 </Reveal>
 
-                {/* Hero visual — the centrepiece. A soft muted frame holds
-                    a high-elevation panel: logo lockup, then three proof
-                    tiles that lift above it. The panel drifts gently
-                    with scroll (parallax), and the whole piece reveals
-                    on arrival. */}
+                {/* Proof counters, kept from the approved build, as a
+                    quiet light strip under the hero. */}
                 <Reveal delay={120}>
-                  <VStack ref={heroVisualRef} gap={0}>
-                    <Section variant="muted" padding={6}>
-                      <Card padding={8} elevation="high">
-                        <VStack gap={5} hAlign="center">
-                          <LogoLockup />
-                          <Text weight="normal" type="supporting" justify="center">
-                            Healthy smiles, brighter lives
-                          </Text>
-                          <HStack gap={3} justify="center" wrap="wrap">
-                            <Card width={200} padding={4} elevation="med">
-                              <VStack gap={0} hAlign="center">
-                                <Heading weight="bold" level={2} type="display-1">
-                                  {ratingCount}
-                                </Heading>
-                                <Text weight="normal" type="supporting" justify="center">
-                                  Google rating
-                                </Text>
-                              </VStack>
-                            </Card>
-                            <Card width={200} padding={4} elevation="med">
-                              <VStack gap={0} hAlign="center">
-                                <Heading weight="bold" level={2} type="display-1">
-                                  {reviewsCount}
-                                </Heading>
-                                <Text weight="normal" type="supporting" justify="center">
-                                  Patient reviews
-                                </Text>
-                              </VStack>
-                            </Card>
-                            <Card width={200} padding={4} elevation="med">
-                              <VStack gap={0} hAlign="center">
-                                <Heading weight="bold" level={2} type="display-1">
-                                  {treatmentsCount}+
-                                </Heading>
-                                <Text weight="normal" type="supporting" justify="center">
-                                  Treatments
-                                </Text>
-                              </VStack>
-                            </Card>
-                          </HStack>
-                        </VStack>
-                      </Card>
-                    </Section>
-                  </VStack>
+                  <Section variant="muted" padding={6}>
+                    <HStack gap={6} justify="center" wrap="wrap">
+                      <VStack gap={0} hAlign="center">
+                        <Heading weight="bold" level={2} type="display-2" color="accent">
+                          {ratingCount}
+                        </Heading>
+                        <Text weight="normal" type="supporting" justify="center">
+                          Google rating
+                        </Text>
+                      </VStack>
+                      <VStack gap={0} hAlign="center">
+                        <Heading weight="bold" level={2} type="display-2" color="accent">
+                          {reviewsCount}
+                        </Heading>
+                        <Text weight="normal" type="supporting" justify="center">
+                          Patient reviews
+                        </Text>
+                      </VStack>
+                      <VStack gap={0} hAlign="center">
+                        <Heading weight="bold" level={2} type="display-2" color="accent">
+                          {treatmentsCount}+
+                        </Heading>
+                        <Text weight="normal" type="supporting" justify="center">
+                          Treatments
+                        </Text>
+                      </VStack>
+                    </HStack>
+                  </Section>
                 </Reveal>
 
                 {/* What do they do? — visual, icon-led, one line each. */}
@@ -1183,7 +1215,7 @@ function App() {
                     three short reassurances, nothing more. No dark band. */}
                 <Reveal>
                     <Section variant="muted" padding={6}>
-                      <VStack gap={3}>
+                      <VStack gap={3} id="why">
                         <Text weight="normal" type="supporting">
                           WHY SRI SAI
                         </Text>
@@ -1399,15 +1431,11 @@ function App() {
                 </Reveal>
 
                 <VStack gap={1} paddingBlock={4}>
-                  <HStack gap={2} vAlign="center">
-                    <LogoMark />
-                    <Heading weight="bold" level={3}>{CLINIC_NAME}</Heading>
-                  </HStack>
-                  <Text weight="normal">{CLINIC_TAMIL}</Text>
+                  <LogoLockup />
+                  <Text weight="normal">{CLINIC_TAMIL} · Madurai</Text>
                   <Text weight="normal" type="supporting">
-                    Website preview — not published. Astryx 0.7.25 · Matcha
-                    theme · React 19 · Vite. Details from Google Maps,
-                    checked 2026-12-15.
+                    {CLINIC_ADDRESS} · {CLINIC_PHONE_DISPLAY}. Details from
+                    Google Maps, checked 2026-12-15.
                   </Text>
                   <HStack gap={2} wrap="wrap">
                     <Link href="#terms">Terms of Use</Link>

@@ -11,7 +11,11 @@ import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Theme theme={saiTheme}>
+    {/* mode="light" is deliberate and permanent: Vasee's approved
+        design is the light pale-mint site, always. Without this the
+        theme follows the visitor's system scheme and the site renders
+        black on dark-mode devices, which he rejected. */}
+    <Theme theme={saiTheme} mode="light">
       <App />
     </Theme>
   </StrictMode>,

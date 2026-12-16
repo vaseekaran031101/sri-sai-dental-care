@@ -1,11 +1,21 @@
 /* Astryx handles styling through its theme (sai-matcha, an extension
-   of theme-matcha: pale sage page, pearl-white surfaces, soft gold).
-   This file is intentionally minimal — no custom colours or sizes here.
-   Smooth scrolling for the page's anchor links, disabled when the
-   visitor asks for reduced motion. */
+   of theme-matcha). This file only pins the approved light design:
+   color-scheme: light stops dark-mode browsers rendering the site
+   black, and the pale-mint-to-pearl gradient is the page ground
+   behind every section. No dark mode anywhere, by Vasee's decision. */
+
+:root {
+  color-scheme: light;
+}
 
 html {
   scroll-behavior: smooth;
+  background: #eaf4ec;
+}
+
+body {
+  background: linear-gradient(180deg, #eaf4ec 0%, #f2f8f1 55%, #fbfdf9 100%);
+  -webkit-font-smoothing: antialiased;
 }
 
 @media (prefers-reduced-motion: reduce) {
