@@ -1,0 +1,15 @@
+/* Astryx handles styling through its theme (sai-matcha, an extension
+   of theme-matcha: pale sage page, pearl-white surfaces, soft gold).
+   This file is intentionally minimal — no custom colours or sizes here.
+   Smooth scrolling for the page's anchor links, disabled when the
+   visitor asks for reduced motion. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
