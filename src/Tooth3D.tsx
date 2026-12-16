@@ -184,7 +184,7 @@ export function Tooth3D() {
             border: `3px solid ${GOLD}`,
             boxShadow:
               'inset 0 0 0 1px rgba(255,255,255,0.7), inset 0 0 60px rgba(201,162,75,0.10), 0 18px 40px rgba(47,93,70,0.10)',
-            transform: 'translateZ(-70px) rotateZ(5deg)',
+            transform: 'translateZ(-70px) rotateZ(10deg)',
           }}
         />
         {/* Soft ground shadow under the roots. */}
@@ -217,7 +217,7 @@ export function Tooth3D() {
             maxWidth: '72%',
             objectFit: 'contain',
             transform:
-              'translate(-50%, -50%) translateZ(45px) rotateZ(2deg)',
+              'translate(-50%, -50%) translateZ(45px) rotateZ(6deg)',
             filter: 'drop-shadow(0 24px 28px rgba(47,93,70,0.18))',
             pointerEvents: 'none',
           }}
