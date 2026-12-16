@@ -169,22 +169,26 @@ export function Tooth3D() {
           willChange: 'transform',
         }}
       >
-        {/* Thin plain gold oval ring behind the tooth, taller than
-            wide and tilted like the reference. No beads. The tooth
-            sits inside it with breathing room on both sides. */}
+        {/* Thin plain gold oval ring behind the tooth, a distinct
+            tall oval (height 1.35x its width, locked with
+            aspect-ratio so it can never render as a circle whatever
+            the stage size) tilted 10deg like the reference. No
+            beads. The tooth sits inside it with breathing room on
+            both sides. */}
         <div
           aria-hidden="true"
           style={{
             position: 'absolute',
-            left: '12%',
+            left: '50%',
             top: '1.5%',
-            width: '76%',
             height: '97%',
+            aspectRatio: '20 / 27',
             borderRadius: '50%',
             border: `3px solid ${GOLD}`,
             boxShadow:
               'inset 0 0 0 1px rgba(255,255,255,0.7), inset 0 0 60px rgba(201,162,75,0.10), 0 18px 40px rgba(47,93,70,0.10)',
-            transform: 'translateZ(-70px) rotateZ(10deg)',
+            transform:
+              'translateX(-50%) translateZ(-70px) rotateZ(10deg)',
           }}
         />
         {/* Soft ground shadow under the roots. */}
